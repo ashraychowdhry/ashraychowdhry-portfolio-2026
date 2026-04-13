@@ -94,15 +94,35 @@
   border-radius: 6px;
   letter-spacing: 0.06em;
   background: rgba(255, 152, 0, 0.04);
-  transition: all 0.35s ease;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle bottom-border accent that grows on hover */
+.hero__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-flame-mid), transparent);
+  transition: width 0.4s var(--ease-out-expo), left 0.4s var(--ease-out-expo);
+}
+
+.hero__link:hover::after {
+  width: 80%;
+  left: 10%;
 }
 
 .hero__link:hover {
   color: var(--color-flame-core);
   border-color: rgba(198, 138, 0, 0.5);
   background: rgba(255, 152, 0, 0.1);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(255, 152, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(255, 152, 0, 0.1),
+              0 0 40px rgba(255, 152, 0, 0.04);
 }
 
 /* Scroll indicator */
@@ -132,6 +152,12 @@
   height: 30px;
   background: linear-gradient(to bottom, var(--color-glow-dim), transparent);
   position: relative;
+  animation: scroll-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.6; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(4px); }
 }
 
 .hero__scroll-arrow::after {
@@ -144,6 +170,7 @@
   height: 5px;
   border-radius: 50%;
   background: var(--color-glow-dim);
+  box-shadow: 0 0 6px rgba(198, 138, 0, 0.3);
 }
 
 /* Mobile: stack vertically */

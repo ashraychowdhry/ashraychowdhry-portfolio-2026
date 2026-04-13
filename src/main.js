@@ -34,7 +34,8 @@ async function boot() {
   // 6. Wire up candle toggle button
   const toggleBtn = document.getElementById('candle-toggle');
   if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation(); // prevent MouseInteraction from also processing this
       sceneManager.toggleNightMode();
     });
   }

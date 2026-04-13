@@ -27,6 +27,13 @@
   border-radius: 6px;
   color: var(--color-glow-dim);
   background: rgba(255, 152, 0, 0.03);
+  transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-entry:hover .education-entry__icon {
+  border-color: rgba(198, 138, 0, 0.3);
+  color: var(--color-glow);
+  box-shadow: 0 0 16px rgba(255, 152, 0, 0.06);
 }
 
 .education-entry__icon svg {

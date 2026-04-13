@@ -31,12 +31,47 @@ h4 { font-size: var(--fs-lg); }
 
 .section-label {
   font-family: 'IM Fell English', serif;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--color-glow-dim);
-  letter-spacing: 0.25em;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  display: block;
+  margin-bottom: 1rem;
+  display: inline-block;
+  position: relative;
+  padding: 0 1.5em;
+}
+
+/* Decorative dashes flanking the section label */
+.section-label::before,
+.section-label::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 1px;
+  background: var(--color-glow-dim);
+  opacity: 0.4;
+}
+
+.section-label::before {
+  right: 100%;
+  margin-right: 0;
+}
+
+.section-label::after {
+  left: 100%;
+  margin-left: 0;
+}
+
+@media (max-width: 768px) {
+  .section-label {
+    padding: 0 1em;
+  }
+
+  .section-label::before,
+  .section-label::after {
+    width: 16px;
+  }
 }
 
 /* Accent / pull-quote style */

@@ -98,8 +98,22 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: var(--space-md);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid rgba(198, 138, 0, 0.12);
+  position: relative;
+}
+
+/* Accent mark under category name */
+.skill-category__name::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background: var(--color-flame-mid);
+  opacity: 0.5;
+  border-radius: 1px;
 }
 
 .skill-category__list {
@@ -140,6 +154,21 @@
   );
   border-radius: 2px;
   transition: width 1.5s var(--ease-out-expo);
+  position: relative;
+}
+
+/* Subtle glow at the end of each skill bar */
+.skill-bar__fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 6px;
+  height: calc(100% + 4px);
+  background: var(--color-flame-mid);
+  border-radius: 50%;
+  opacity: 0.4;
+  filter: blur(3px);
 }
 
 /* Responsive */

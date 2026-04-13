@@ -40,18 +40,41 @@
   position: relative;
   width: calc(50% - 40px);
   padding: var(--space-md);
+  padding-left: calc(var(--space-md) + 4px);
   background: var(--color-bg-card);
   border: 1px solid rgba(198, 138, 0, 0.12);
   border-radius: 6px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  transition: border-color 0.4s ease, box-shadow 0.5s ease, transform 0.5s var(--ease-out-expo);
+}
+
+/* Animated left accent bar */
+.exp-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--color-flame-mid), var(--color-flame-outer));
+  border-radius: 0 2px 2px 0;
+  transition: height 0.5s var(--ease-out-expo), top 0.5s var(--ease-out-expo), opacity 0.4s ease;
+  opacity: 0;
+}
+
+.exp-card:hover::after {
+  height: 60%;
+  top: 20%;
+  opacity: 1;
 }
 
 .exp-card:hover {
   border-color: rgba(198, 138, 0, 0.25);
+  transform: translateY(-3px);
   box-shadow:
     var(--shadow-card),
-    0 0 30px rgba(255, 152, 0, 0.05);
+    0 0 30px rgba(255, 152, 0, 0.05),
+    0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .exp-card[data-side="left"] {
@@ -120,6 +143,16 @@
   border: 1px solid rgba(255, 152, 0, 0.15);
   border-radius: 3px;
   letter-spacing: 0.02em;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease, color 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+
+.tool-pill:hover {
+  background: rgba(255, 152, 0, 0.14);
+  border-color: rgba(255, 171, 0, 0.35);
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.12), 0 0 4px rgba(255, 171, 0, 0.08);
+  color: var(--color-flame-core);
+  transform: translateY(-1px);
 }
 
 /* Responsive: stack cards vertically on mobile */

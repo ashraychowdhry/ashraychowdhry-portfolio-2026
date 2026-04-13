@@ -3,6 +3,13 @@
    Reusable classes for GSAP-driven animations
    ============================================= */
 
+/* Scroll-reveal: hidden by default, GSAP animates TO visible */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: opacity, transform;
+}
+
 /* Initial hidden states — GSAP animates FROM these */
 .fade-in {
   opacity: 0;

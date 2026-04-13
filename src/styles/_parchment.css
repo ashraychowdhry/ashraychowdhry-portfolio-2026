@@ -150,7 +150,12 @@
     var(--color-glow-dim),
     transparent
   );
+  position: relative;
+  overflow: hidden;
 }
+
+/* Ornament shimmer removed — chained pseudo-elements not valid CSS */
+
 
 .ornament::after {
   --dir: left;
@@ -160,6 +165,11 @@
   font-family: 'IM Fell English', serif;
   font-size: var(--fs-lg);
   line-height: 1;
+  transition: transform 0.5s ease;
+}
+
+.ornament:hover .ornament__symbol {
+  transform: rotate(45deg);
 }
 
 .candlelit {
@@ -187,6 +197,16 @@
   font-family: 'IM Fell English', serif;
   color: rgba(255, 255, 255, 0.2);
   font-size: var(--fs-lg);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.4s ease;
+}
+
+.wax-seal:hover {
+  transform: scale(1.08) rotate(-3deg);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 6px 20px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(198, 40, 40, 0.12);
 }
 
 /* ==========================================
@@ -254,6 +274,13 @@
   border-radius: 6px;
   position: relative;
   overflow: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s var(--ease-out-expo);
+}
+
+.publication-feature:hover {
+  border-color: rgba(198, 138, 0, 0.35);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 152, 0, 0.04);
+  transform: translateY(-2px);
 }
 
 .publication-feature::before {
@@ -264,6 +291,12 @@
   right: 0;
   height: 2px;
   background: linear-gradient(to right, transparent, var(--color-glow-dim), transparent);
+  transition: opacity 0.3s ease;
+}
+
+.publication-feature:hover::before {
+  opacity: 1;
+  background: linear-gradient(to right, transparent, var(--color-flame-mid), transparent);
 }
 
 .publication-feature__badge {
@@ -303,12 +336,14 @@
   color: var(--color-text-heading);
   text-decoration: none;
   border-bottom: 1px solid rgba(198, 138, 0, 0.2);
-  transition: border-color 0.3s ease, color 0.3s ease;
+  transition: border-color 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+  padding-bottom: 2px;
 }
 
 .publication-feature__title a:hover {
   color: var(--color-glow);
   border-color: var(--color-glow);
+  text-shadow: 0 0 20px rgba(255, 152, 0, 0.1);
 }
 
 .publication-feature__meta {
@@ -376,8 +411,16 @@
 .education-school-name {
   font-size: var(--fs-2xl);
   color: var(--color-text-heading);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   letter-spacing: 0.02em;
+  background: linear-gradient(
+    180deg,
+    var(--color-text-heading) 0%,
+    var(--color-parchment) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .education-school-location {
@@ -400,12 +443,15 @@
 .honor-item {
   padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
   border-left: 2px solid rgba(198, 138, 0, 0.15);
-  transition: border-color 0.3s ease, background 0.3s ease;
+  transition: border-color 0.4s ease, background 0.4s ease, padding-left 0.3s ease;
+  border-radius: 0 4px 4px 0;
 }
 
 .honor-item:hover {
-  border-left-color: rgba(198, 138, 0, 0.4);
-  background: rgba(255, 152, 0, 0.02);
+  border-left-color: var(--color-flame-mid);
+  border-left-width: 3px;
+  background: rgba(255, 152, 0, 0.025);
+  padding-left: calc(var(--space-md) + 2px);
 }
 
 .honor-item__title {

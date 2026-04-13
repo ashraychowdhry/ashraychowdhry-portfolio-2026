@@ -143,20 +143,50 @@ export class SceneManager {
     }
   }
 
+  // Convert screen pixel coordinates to Three.js world coordinates
+  _screenToWorld(screenX, screenY) {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const halfH = 5 * Math.tan(22.5 * Math.PI / 180); // camera half-height
+    const halfW = halfH * (w / h); // camera half-width (aspect corrected)
+    const worldX = ((screenX / w) * 2 - 1) * halfW;
+    const worldY = -((screenY / h) * 2 - 1) * halfH;
+    return { x: worldX, y: worldY };
+  }
+
   _updateCandlePosition(delta) {
     const p = this.scrollProgress;
+    const isMobile = window.innerWidth < 768;
 
     if (p < 0.1) {
-      // Hero: centered above GitHub button (calibrated: 1.86 splits the difference)
-      this.candleTargetX = 1.86;
-      this.candleTargetY = 0.1;
-      this.candleTargetScale = 1;
+      if (isMobile) {
+        // Mobile: center of screen, higher up to avoid overlapping text
+        const pos = this._screenToWorld(window.innerWidth / 2, window.innerHeight * 0.18);
+        this.candleTargetX = pos.x;
+        this.candleTargetY = pos.y;
+      } else {
+        // Desktop: find GitHub button position dynamically
+        const ghBtn = document.querySelectorAll('.hero__link')[1]; // GitHub is 2nd button
+        if (ghBtn) {
+          const rect = ghBtn.getBoundingClientRect();
+          const btnCenterX = rect.left + rect.width / 2;
+          const btnTopY = rect.top - 100; // well above the button
+          const pos = this._screenToWorld(btnCenterX, btnTopY);
+          this.candleTargetX = pos.x;
+          this.candleTargetY = pos.y;
+        }
+      }
+      this.candleTargetScale = isMobile ? 0.7 : 1;
     } else {
-      // Scrolled: directly above blow-out button (measured: world 3.04, -1.37)
-      const t = Math.min((p - 0.1) / 0.3, 1);
-      this.candleTargetX = 1.86 + (3.04 - 1.86) * t;
-      this.candleTargetY = 0.1 + (-1.37 - 0.1) * t;
-      this.candleTargetScale = 1 - 0.4 * t;
+      // Scrolled: above blow-out button (bottom-right corner)
+      const toggleBtn = document.getElementById('candle-toggle');
+      if (toggleBtn) {
+        const rect = toggleBtn.getBoundingClientRect();
+        const pos = this._screenToWorld(rect.left + rect.width / 2 + 2, rect.top - 50);
+        this.candleTargetX = pos.x;
+        this.candleTargetY = pos.y;
+      }
+      this.candleTargetScale = isMobile ? 0.45 : 0.6;
     }
 
     this.candleGroup.position.x += (this.candleTargetX - this.candleGroup.position.x) * 3 * delta;

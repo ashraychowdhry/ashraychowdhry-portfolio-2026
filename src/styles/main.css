@@ -101,14 +101,15 @@ body {
 
 .about__quote-mark {
   font-family: 'IM Fell English', serif;
-  font-size: 8rem;
+  font-size: 10rem;
   line-height: 0.5;
   color: var(--color-glow-dim);
-  opacity: 0.25;
+  opacity: 0.2;
   position: absolute;
-  top: -20px;
-  left: -30px;
+  top: -28px;
+  left: -40px;
   user-select: none;
+  text-shadow: 0 0 40px rgba(198, 138, 0, 0.1);
 }
 
 .about__text {
@@ -142,6 +143,14 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(198, 138, 0, 0.35);
+}
+
+body.night-mode ::-webkit-scrollbar-thumb {
+  background: rgba(100, 130, 200, 0.2);
+}
+
+body.night-mode ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 130, 200, 0.35);
 }
 
 /* ==========================================
@@ -197,6 +206,13 @@ body.night-mode .tool-pill {
   border-color: rgba(100, 130, 200, 0.15);
 }
 
+body.night-mode .tool-pill:hover {
+  background: rgba(100, 140, 220, 0.15);
+  border-color: rgba(120, 160, 240, 0.35);
+  box-shadow: 0 0 12px rgba(100, 140, 220, 0.15), 0 0 4px rgba(120, 160, 240, 0.1);
+  color: #ddeeff;
+}
+
 body.night-mode .ornament::before,
 body.night-mode .ornament::after {
   background: linear-gradient(to right, transparent, var(--color-glow-dim), transparent);
@@ -225,6 +241,36 @@ body.night-mode .exp-card {
 body.night-mode .exp-card:hover {
   border-color: rgba(100, 130, 200, 0.3);
   box-shadow: var(--shadow-card), 0 0 30px rgba(100, 130, 200, 0.05);
+}
+
+body.night-mode .exp-card::after {
+  background: linear-gradient(to bottom, #7799dd, #4466aa);
+}
+
+body.night-mode .section__title {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #bbccee 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body.night-mode .project-card:first-child::before {
+  background: linear-gradient(to right, transparent, #7799dd, transparent);
+}
+
+body.night-mode .contact__heading {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #bbccee 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 body.night-mode .exp-card__role {
@@ -286,6 +332,44 @@ body.night-mode .social-link:hover {
   color: var(--color-link-hover);
   border-color: rgba(100, 140, 220, 0.4);
   box-shadow: 0 0 20px rgba(100, 140, 220, 0.12);
+  background: rgba(100, 140, 220, 0.04);
+}
+
+/* Night mode text selection */
+body.night-mode ::selection {
+  background: rgba(100, 140, 220, 0.3);
+  color: #ffffff;
+}
+
+/* Night mode skill bar glow */
+body.night-mode .skill-bar__fill::after {
+  background: #7799dd;
+}
+
+/* Night mode skill category accent */
+body.night-mode .skill-category__name::after {
+  background: #7799dd;
+}
+
+/* Night mode honor item hover */
+body.night-mode .honor-item:hover {
+  border-left-color: #7799dd;
+  background: rgba(100, 130, 200, 0.03);
+}
+
+/* Night mode education icon glow */
+body.night-mode .education-entry:hover .education-entry__icon {
+  border-color: rgba(100, 130, 200, 0.3);
+  color: #aaccff;
+  box-shadow: 0 0 16px rgba(100, 140, 220, 0.08);
+}
+
+/* Night mode school name gradient */
+body.night-mode .education-school-name {
+  background: linear-gradient(180deg, #ffffff 0%, #bbccee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* Smooth transition for all color changes */
@@ -314,7 +398,8 @@ h1, h2, h3, h4, p, span, a, li {
   position: fixed;
   bottom: 28px;
   right: 28px;
-  z-index: 200; /* above everything */
+  z-index: 200;
+  pointer-events: auto !important;
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -328,11 +413,21 @@ h1, h2, h3, h4, p, span, a, li {
   transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
   color: var(--color-parchment-dim);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  animation: toggle-breathe 3s ease-in-out infinite;
 }
 
 .candle-toggle:hover {
   border-color: rgba(198, 138, 0, 0.4);
-  transform: scale(1.05);
+  transform: scale(1.08);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(198, 138, 0, 0.08);
+  animation: none;
+}
+
+/* Subtle breathing glow to draw attention */
+@keyframes toggle-breathe {
+  0%, 100% { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4), 0 0 12px rgba(198, 138, 0, 0.06); }
 }
 
 .candle-toggle svg {
