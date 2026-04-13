@@ -1,0 +1,102 @@
+[
+  {
+    "id": "proj-los",
+    "name": "Ledger Object Service",
+    "tagline": "Public XRPL blockchain data indexer — 100K tx/min",
+    "description": "Architected and shipped los.prod.ripplex.io, a public data indexer consolidating complex market blockchain data for XRPL into unified API endpoints for low-latency processing. Serves as the official ETL service that powers analytics for 15,000+ daily users. Directed delivery of AMM, Vault, Lending Protocol, MPT, Tokens and real-time search capabilities, enabling high-fidelity queries over DEX trades, order books, and market state.",
+    "tech": ["TypeScript", "OpenSearch", "AWS", "Kafka", "PostgreSQL", "Docker", "Kubernetes"],
+    "highlights": ["15,000+ daily users", "100,000 tx/min throughput", "p95 latency <2s"],
+    "repo": null,
+    "live": "https://los.prod.ripplex.io"
+  },
+  {
+    "id": "proj-seatbelt",
+    "name": "Seatbelt",
+    "tagline": "AI-powered autonomous E2E testing agent",
+    "description": "Multi-agent AI testing platform that explores web apps like a first-time user, discovering bugs, security vulnerabilities, and UX issues. Built with autonomous LLM orchestration, multimodal vision, structured tool use, perceive-decide-act loops, parallel execution with shared state, RAG knowledge base, context window optimization, CI/CD integration, and three-phase AI pipeline architecture.",
+    "tech": ["Python", "LangChain", "GPT-4", "Playwright", "RAG", "Docker"],
+    "highlights": ["Autonomous bug discovery", "Multimodal vision analysis", "CI/CD integration"],
+    "repo": null,
+    "live": null
+  },
+  {
+    "id": "proj-designdna",
+    "name": "Design DNA",
+    "tagline": "UI/UX intelligence extraction agent engine",
+    "description": "Compound agentic AI tool that reverse-engineers design systems from live websites — capturing CSS animations, pseudo-state styles, scroll-triggered motion, and responsive layouts, then synthesizes Tailwind configs. Uses multimodal prompt chaining, vision-based agentic self-verification loops, adaptive model routing with cost-aware depth scaling, and an Analyst-Generator-Critic pipeline.",
+    "tech": ["TypeScript", "GPT-4V", "Tailwind", "Playwright", "React"],
+    "highlights": ["Reverse-engineers design systems", "Vision-based verification", "Analyst-Generator-Critic pipeline"],
+    "repo": null,
+    "live": null
+  },
+  {
+    "id": "proj-trove",
+    "name": "Trove AI",
+    "tagline": "AI-powered content memory platform — iOS App Store",
+    "description": "Full-stack iOS app for saving content across social media platforms. Uses on-device NLP, LLM enrichment, and Playwright extraction, RAG-powered conversational search with hybrid vector + keyword retrieval, real-time cross-user trending analytics with fuzzy deduplication, and a share extension processing queue — achieving sub-50ms time-to-first-content and 91% extraction success.",
+    "tech": ["Swift", "Python", "LangChain", "PgVector", "Supabase", "Playwright"],
+    "highlights": ["Sub-50ms time-to-first-content", "91% extraction success", "iOS App Store"],
+    "repo": null,
+    "live": null
+  },
+  {
+    "id": "proj-pactly",
+    "name": "Pactly",
+    "tagline": "Multi-chain P2P betting platform",
+    "description": "Decentralized peer-to-peer betting platform enabling trustless wagers across multiple blockchain networks. Smart contract-based escrow and resolution with on-chain verification and automated payouts.",
+    "tech": ["Solidity", "TypeScript", "React", "Next.js", "Ethereum"],
+    "highlights": ["Multi-chain support", "Smart contract escrow", "Trustless resolution"],
+    "repo": null,
+    "live": "https://pactly.xyz"
+  },
+  {
+    "id": "proj-partyaux",
+    "name": "PartyAux",
+    "tagline": "AI-driven collaborative playlist engine",
+    "description": "AI-powered social playlist platform that generates and curates music for events and gatherings. Collaborative queue management with real-time voting, mood-based AI recommendations, and Spotify integration.",
+    "tech": ["React", "Node.js", "Python", "Spotify API", "OpenAI"],
+    "highlights": ["AI mood-based curation", "Real-time collaborative queue", "Spotify integration"],
+    "repo": null,
+    "live": null
+  },
+  {
+    "id": "proj-abeona",
+    "name": "Abeona Travel",
+    "tagline": "Group travel planning platform — InVenture Prize Semi-Finalist",
+    "description": "Collaborative group travel planning platform that simplifies coordination for multi-person trips. Features shared itineraries, budget tracking, voting on activities, and real-time collaboration. Semi-finalist in Georgia Tech's InVenture Prize competition.",
+    "tech": ["React", "Node.js", "MongoDB", "Google Maps API", "Firebase"],
+    "highlights": ["GT InVenture Prize Semi-Finalist", "Real-time group collaboration"],
+    "repo": null,
+    "live": null
+  },
+  {
+    "id": "proj-splitway",
+    "name": "SplitWay",
+    "tagline": "Social rideshare platform for students",
+    "description": "Web application platform to assist users with rideshare planning through a more social setting. Connects students heading to similar destinations for cost-effective shared rides with route optimization and scheduling.",
+    "tech": ["HTML", "CSS", "JavaScript", "Node.js", "Google Maps API"],
+    "highlights": ["Route optimization", "Social matching algorithm"],
+    "repo": "https://github.com/ashraychowdhry/splitway",
+    "live": null
+  },
+  {
+    "id": "proj-cryptobot",
+    "name": "Crypto Trading Bot",
+    "tagline": "Algorithmic cryptocurrency trading bot",
+    "description": "Automated trading bot implementing algorithmic strategies for cryptocurrency markets. Features real-time market data analysis, technical indicator computation, automated order execution, and portfolio management with risk controls.",
+    "tech": ["Python", "REST APIs", "Pandas", "NumPy", "Websockets"],
+    "highlights": ["Algorithmic trading strategies", "Real-time market analysis", "Automated execution"],
+    "repo": "https://github.com/ashraychowdhry/cryptocurrencybot",
+    "live": null
+  },
+  {
+    "id": "proj-ena",
+    "name": "Ecological Network Analyzer",
+    "tagline": "Systems resilience metric modeling tool — IEEE published",
+    "description": "Modeling tool to simulate large-scale ecosystems and stress-test human-made systems using Ecological Network Analysis (ENA) metrics. Part of a published IEEE Systems Journal paper on a novel resilience metric derived from ecological systems to improve human-made networks.",
+    "tech": ["MATLAB", "Node.js", "Python", "Systems Modeling"],
+    "highlights": ["Published in IEEE Systems Journal", "Novel resilience quantification", "Large-scale simulation"],
+    "repo": "https://github.com/ashraychowdhry/SystemsENAMetricAnalyzer",
+    "live": null
+  }
+]

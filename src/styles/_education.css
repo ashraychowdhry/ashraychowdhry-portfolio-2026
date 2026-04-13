@@ -1,0 +1,118 @@
+/* =============================================
+   EDUCATION SECTION
+   ============================================= */
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.education-entry {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+
+.education-entry__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(198, 138, 0, 0.15);
+  border-radius: 6px;
+  color: var(--color-glow-dim);
+  background: rgba(255, 152, 0, 0.03);
+}
+
+.education-entry__icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.education-entry__content {
+  flex: 1;
+}
+
+.education-entry__degree {
+  font-size: var(--fs-lg);
+  color: var(--color-text-heading);
+  margin-bottom: 6px;
+}
+
+.education-entry__school {
+  font-family: 'IM Fell English', serif;
+  color: var(--color-glow-dim);
+  font-size: var(--fs-base);
+  margin-bottom: 4px;
+}
+
+.education-entry__year {
+  display: inline-block;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--fs-xs);
+  color: var(--color-parchment-dim);
+  padding: 2px 8px;
+  border: 1px solid rgba(198, 138, 0, 0.1);
+  border-radius: 3px;
+}
+
+.education-entry__description {
+  margin-top: var(--space-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .education-list {
+    max-width: 100%;
+    gap: var(--space-md);
+  }
+
+  .education-entry {
+    gap: var(--space-sm);
+  }
+
+  .education-entry__icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .education-entry__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .education-entry__degree {
+    font-size: var(--fs-md);
+  }
+
+  .education-entry__description {
+    font-size: var(--fs-xs);
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .education-entry {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .education-entry__icon {
+    width: 36px;
+    height: 36px;
+  }
+}

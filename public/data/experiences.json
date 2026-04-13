@@ -1,0 +1,57 @@
+[
+  {
+    "id": "exp-1",
+    "company": "Ripple Labs",
+    "role": "Software Engineer II, I",
+    "startDate": "2022-08",
+    "endDate": "present",
+    "location": "New York, NY",
+    "description": "Tech lead of a 6-person team developing open-source XRPL libraries (xrpl.js, xrpl.py, xrpl4j, xrpl-rust) and new protocol amendments. Head of a 4-person team that architected and shipped los.prod.ripplex.io, a public blockchain data indexer serving 15,000+ daily users and processing up to 100,000 tx/min. Re-architected OpenSearch indexing to cut p95 latency from ~15s to <2s. Founding engineer for Ripple's institutional onboarding portal, improving customer time-to-first-payment by over 60%.",
+    "tools": ["TypeScript", "Python", "Rust", "Java", "OpenSearch", "AWS", "Kafka", "PostgreSQL", "Docker"],
+    "highlights": ["100K tx/min data indexer", "p95 latency: 15s → <2s", "Led 6-person team"]
+  },
+  {
+    "id": "exp-2",
+    "company": "Makeswift",
+    "role": "Consultant Software Engineer",
+    "startDate": "2022-04",
+    "endDate": "2022-08",
+    "location": "Atlanta, GA",
+    "description": "Created automated component generation tooling for a no-code platform, producing thousands of CMS-driven components and enabling rapid client migrations including BigCommerce.",
+    "tools": ["TypeScript", "React", "GraphQL", "Bash", "Node.js"],
+    "highlights": ["Automated CMS component generation", "BigCommerce migration"]
+  },
+  {
+    "id": "exp-3",
+    "company": "Capital One",
+    "role": "Software Engineer",
+    "startDate": "2021-05",
+    "endDate": "2021-09",
+    "location": "Richmond, VA",
+    "description": "Designed and built a full-stack customer-facing retirement planning product with modern web technologies and cloud infrastructure.",
+    "tools": ["React", "Flask", "PostgreSQL", "AWS", "Python"],
+    "highlights": ["Full-stack retirement planning product"]
+  },
+  {
+    "id": "exp-4",
+    "company": "John Deere Financial",
+    "role": "Data Analytics Engineer",
+    "startDate": "2020-05",
+    "endDate": "2020-09",
+    "location": "Des Moines, IA",
+    "description": "Developed and productionized a customer churn predictive model based on 40-factor raw data, yielding a 35% increase in benchmark performance and customer retention spend.",
+    "tools": ["PySpark", "SQL", "Databricks", "MLflow", "Python"],
+    "highlights": ["35% performance improvement", "Churn prediction model"]
+  },
+  {
+    "id": "exp-5",
+    "company": "GT Sustainability Lab",
+    "role": "Systems Eng. Modeling Researcher",
+    "startDate": "2019-12",
+    "endDate": "2022-06",
+    "location": "Atlanta, GA",
+    "description": "Co-authored a published IEEE Systems Journal paper on a novel systems metric quantifying resilience derived from ecological systems. Spearheaded a modelling tool to simulate large-scale ecosystems and stress-test human-made systems.",
+    "tools": ["MATLAB", "Node.js", "Python", "Systems Modeling"],
+    "highlights": ["Published IEEE paper", "Novel resilience metric"]
+  }
+]

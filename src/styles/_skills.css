@@ -1,0 +1,181 @@
+/* =============================================
+   SKILLS SECTION — Constellation + Grid
+   ============================================= */
+
+.skills-constellation {
+  width: 100%;
+  max-width: 700px;
+  height: 650px;
+  margin: 0 auto var(--space-xl);
+  position: relative;
+}
+
+.skills-constellation svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* D3 constellation node styling */
+.constellation-link {
+  stroke: rgba(93, 64, 55, 0.25);
+  stroke-width: 1;
+}
+
+.constellation-node {
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.constellation-node:hover {
+  filter: brightness(1.4);
+}
+
+.constellation-node__circle {
+  fill: var(--color-glow-dim);
+}
+
+.constellation-node__circle--hub {
+  fill: var(--color-glow);
+  stroke: rgba(255, 171, 0, 0.3);
+  stroke-width: 2;
+}
+
+.constellation-label {
+  font-family: 'Aptos', 'Calibri', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  fill: var(--color-parchment-dim);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.constellation-label--hub {
+  font-size: 13px;
+  fill: var(--color-parchment);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* Glow filter applied via SVG defs */
+.constellation-glow {
+  fill: rgba(255, 171, 0, 0.15);
+}
+
+/* Tooltip */
+.skill-tooltip {
+  position: absolute;
+  padding: 6px 12px;
+  background: var(--color-bg-deep);
+  border: 1px solid rgba(198, 138, 0, 0.2);
+  border-radius: 4px;
+  font-size: var(--fs-sm);
+  color: var(--color-parchment);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.skill-tooltip.visible {
+  opacity: 1;
+}
+
+/* ---- Skills Grid (structured listing below constellation) ---- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.skill-category {
+  padding: var(--space-md) var(--space-sm);
+}
+
+.skill-category__name {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-glow-dim);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(198, 138, 0, 0.12);
+}
+
+.skill-category__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-name {
+  font-size: var(--fs-sm);
+  color: var(--color-parchment);
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.skill-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(10, 8, 6, 0.8);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar__fill {
+  height: 100%;
+  width: 0; /* Animated to var(--proficiency) by GSAP */
+  background: linear-gradient(
+    to right,
+    var(--color-flame-core),
+    var(--color-flame-mid),
+    var(--color-flame-outer)
+  );
+  border-radius: 2px;
+  transition: width 1.5s var(--ease-out-expo);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .skills-constellation {
+    height: 260px;
+    max-width: 100%;
+    margin-bottom: var(--space-lg);
+  }
+
+  .skill-category {
+    padding: var(--space-sm) 0;
+  }
+
+  .skill-category__name {
+    font-size: var(--fs-xs);
+    margin-bottom: var(--space-sm);
+  }
+
+  .skill-name {
+    font-size: var(--fs-xs);
+    min-width: 80px;
+  }
+
+  .skill-item {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-constellation {
+    height: 220px;
+  }
+}

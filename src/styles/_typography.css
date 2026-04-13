@@ -1,0 +1,68 @@
+/* Aptos — primary font for readability */
+@font-face {
+  font-family: 'Aptos';
+  src: local('Aptos'), local('Aptos Display');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Fallback: system fonts that match Aptos feel */
+body {
+  font-family: 'Aptos', 'Calibri', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--color-text-primary);
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Aptos', 'Calibri', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--fs-hero); }
+h2 { font-size: var(--fs-3xl); }
+h3 { font-size: var(--fs-xl); }
+h4 { font-size: var(--fs-lg); }
+
+.section-label {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-glow-dim);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* Accent / pull-quote style */
+.accent-text {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  color: var(--color-parchment);
+}
+
+/* Code / tech references */
+.mono {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85em;
+  color: var(--color-glow);
+}
+
+a {
+  color: var(--color-link);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+::selection {
+  background: rgba(255, 152, 0, 0.3);
+  color: var(--color-parchment-bright);
+}

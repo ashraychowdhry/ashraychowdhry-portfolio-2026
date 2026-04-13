@@ -1,0 +1,174 @@
+/* =============================================
+   EXPERIENCES SECTION — Timeline
+   ============================================= */
+
+.timeline {
+  position: relative;
+  padding: var(--space-md) 0;
+}
+
+.timeline__svg {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.timeline__line {
+  stroke: var(--color-glow-dim);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.timeline__node {
+  fill: var(--color-bg-deep);
+  stroke: var(--color-glow-dim);
+  stroke-width: 2;
+}
+
+.timeline__node--active {
+  fill: var(--color-glow);
+  stroke: var(--color-flame-mid);
+}
+
+/* Experience cards */
+.exp-card {
+  position: relative;
+  width: calc(50% - 40px);
+  padding: var(--space-md);
+  background: var(--color-bg-card);
+  border: 1px solid rgba(198, 138, 0, 0.12);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.exp-card:hover {
+  border-color: rgba(198, 138, 0, 0.25);
+  box-shadow:
+    var(--shadow-card),
+    0 0 30px rgba(255, 152, 0, 0.05);
+}
+
+.exp-card[data-side="left"] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.exp-card[data-side="right"] {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.exp-card + .exp-card {
+  margin-top: var(--space-lg);
+}
+
+.exp-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.exp-card__company {
+  font-size: var(--fs-lg);
+  color: var(--color-text-heading);
+}
+
+.exp-card__dates {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-glow-dim);
+  white-space: nowrap;
+}
+
+.exp-card__role {
+  font-size: var(--fs-md);
+  color: var(--color-glow);
+  margin-bottom: var(--space-sm);
+  font-weight: 400;
+}
+
+.exp-card__description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.85;
+  font-size: var(--fs-sm);
+}
+
+/* Tech tool pills */
+.exp-card__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--fs-xs);
+  color: var(--color-glow);
+  background: rgba(255, 152, 0, 0.08);
+  border: 1px solid rgba(255, 152, 0, 0.15);
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+/* Responsive: stack cards vertically on mobile */
+@media (max-width: 768px) {
+  .timeline {
+    padding: var(--space-sm) 0;
+  }
+
+  .exp-card {
+    width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: var(--space-sm);
+  }
+
+  .exp-card + .exp-card {
+    margin-top: var(--space-md);
+  }
+
+  .exp-card__header {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .exp-card__company {
+    font-size: var(--fs-md);
+  }
+
+  .exp-card__role {
+    font-size: var(--fs-base);
+  }
+
+  .exp-card__description {
+    font-size: var(--fs-xs);
+  }
+
+  .timeline__svg {
+    left: 12px;
+    transform: none;
+  }
+
+  .tool-pill {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exp-card__company {
+    font-size: var(--fs-base);
+  }
+}

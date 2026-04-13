@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "name": "Languages",
+      "skills": [
+        { "name": "Python", "proficiency": 0.95, "years": 8 },
+        { "name": "TypeScript/JavaScript", "proficiency": 0.93, "years": 7 },
+        { "name": "Rust", "proficiency": 0.78, "years": 3 },
+        { "name": "Java", "proficiency": 0.85, "years": 5 },
+        { "name": "C++", "proficiency": 0.80, "years": 4 },
+        { "name": "Swift", "proficiency": 0.72, "years": 2 },
+        { "name": "Solidity", "proficiency": 0.75, "years": 3 },
+        { "name": "SQL", "proficiency": 0.90, "years": 6 },
+        { "name": "MATLAB", "proficiency": 0.78, "years": 3 }
+      ]
+    },
+    {
+      "name": "Infrastructure & Cloud",
+      "skills": [
+        { "name": "AWS", "proficiency": 0.90, "years": 5 },
+        { "name": "GCP", "proficiency": 0.78, "years": 3 },
+        { "name": "Docker", "proficiency": 0.92, "years": 5 },
+        { "name": "Kubernetes", "proficiency": 0.85, "years": 4 },
+        { "name": "Terraform", "proficiency": 0.80, "years": 3 },
+        { "name": "Kafka", "proficiency": 0.82, "years": 3 },
+        { "name": "Prometheus/Grafana", "proficiency": 0.80, "years": 3 },
+        { "name": "Argo", "proficiency": 0.75, "years": 2 }
+      ]
+    },
+    {
+      "name": "AI & Machine Learning",
+      "skills": [
+        { "name": "LangChain/LangGraph", "proficiency": 0.88, "years": 2 },
+        { "name": "PyTorch", "proficiency": 0.82, "years": 4 },
+        { "name": "TensorFlow", "proficiency": 0.78, "years": 3 },
+        { "name": "MLflow", "proficiency": 0.75, "years": 2 },
+        { "name": "NLP", "proficiency": 0.82, "years": 3 },
+        { "name": "RAG Systems", "proficiency": 0.85, "years": 2 },
+        { "name": "PySpark", "proficiency": 0.78, "years": 2 }
+      ]
+    },
+    {
+      "name": "Databases",
+      "skills": [
+        { "name": "PostgreSQL", "proficiency": 0.92, "years": 6 },
+        { "name": "OpenSearch", "proficiency": 0.88, "years": 3 },
+        { "name": "MongoDB", "proficiency": 0.82, "years": 4 },
+        { "name": "DynamoDB", "proficiency": 0.75, "years": 3 },
+        { "name": "PgVector", "proficiency": 0.78, "years": 2 },
+        { "name": "CockroachDB", "proficiency": 0.72, "years": 2 }
+      ]
+    },
+    {
+      "name": "Frameworks & Web",
+      "skills": [
+        { "name": "React", "proficiency": 0.92, "years": 6 },
+        { "name": "Next.js", "proficiency": 0.85, "years": 3 },
+        { "name": "Node.js", "proficiency": 0.90, "years": 6 },
+        { "name": "Flask", "proficiency": 0.82, "years": 4 },
+        { "name": "Spring Boot", "proficiency": 0.75, "years": 3 },
+        { "name": "GraphQL", "proficiency": 0.80, "years": 3 }
+      ]
+    },
+    {
+      "name": "Blockchain & Web3",
+      "skills": [
+        { "name": "XRPL", "proficiency": 0.95, "years": 3 },
+        { "name": "Solidity/EVM", "proficiency": 0.78, "years": 3 },
+        { "name": "Smart Contracts", "proficiency": 0.82, "years": 3 },
+        { "name": "DeFi Protocols", "proficiency": 0.80, "years": 3 },
+        { "name": "On-chain Analytics", "proficiency": 0.85, "years": 3 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashray Chowdhry — Software Engineer</title>
+  <meta name="description" content="Portfolio of Ashray Chowdhry — Software Engineer at Ripple Labs. AI, Infrastructure, Blockchain." />
+  <meta name="theme-color" content="#0a0806" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SVG Filter Definitions (hidden) -->
+  <svg class="sr-only" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <filter id="parchment-texture">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5"
+                      seed="2" stitchTiles="stitch" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise"
+                           scale="3" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <!-- Hand-drawn sketch filter -->
+      <filter id="sketch">
+        <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" seed="5" result="turb"/>
+        <feDisplacementMap in="SourceGraphic" in2="turb" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Three.js Canvas (fixed background) -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Candle blow/relight toggle -->
+  <button class="candle-toggle" id="candle-toggle" aria-label="Toggle candle">
+    <svg class="icon-blow" viewBox="0 0 24 24">
+      <path d="M3 8h4M3 12h6M3 16h4"/>
+      <path d="M12 6c3 0 6 2 6 6s-3 6-6 6"/>
+    </svg>
+    <svg class="icon-light" viewBox="0 0 24 24">
+      <path d="M12 2c-2 4-5 6-5 10a5 5 0 0 0 10 0c0-4-3-6-5-10z"/>
+      <path d="M12 18v4"/>
+    </svg>
+    <span class="candle-toggle__label candle-toggle__label--blow">Blow out</span>
+    <span class="candle-toggle__label candle-toggle__label--light">Relight</span>
+  </button>
+
+  <!-- ====== SCROLL WRAPPER ====== -->
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+
+      <!-- ===== HERO ===== -->
+      <section id="hero" class="section">
+        <div class="hero__layout">
+          <!-- LEFT 60%: Name + text -->
+          <div class="hero__left">
+            <p class="hero__surtitle">Senior Software Engineer</p>
+            <h1 class="hero__name">ASHRAY<br>CHOWDHRY</h1>
+            <p class="hero__description">6 years of experience across AI, blockchain, infrastructure, networking, full-stack, and finance.</p>
+          </div>
+
+          <!-- RIGHT 40%: Candle area + links -->
+          <div class="hero__right">
+            <!-- Three.js candle renders here via fixed canvas -->
+            <div class="hero__links">
+              <a href="/Ashray_Chowdhry_Resume.pdf" class="hero__link" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                <span>Resume</span>
+              </a>
+              <a href="https://github.com/ashraychowdhry" class="hero__link" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ashraychowdhry/" class="hero__link" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__scroll-indicator">
+          <span class="hero__scroll-text">Scroll to explore</span>
+          <div class="hero__scroll-arrow"></div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ===== -->
+      <section id="about" class="section">
+        <div class="section__inner narrow-col">
+          <div class="about__text">
+            <span class="about__quote-mark">&ldquo;</span>
+            <p>
+              I build systems at the intersection of AI, infrastructure, and blockchain &mdash;
+              where performance is measured in microseconds and reliability means never going down.
+              At Ripple, I lead teams building open-source libraries and public data services
+              that power thousands of developers across the XRPL ecosystem.
+            </p>
+            <br/>
+            <p>
+              From architecting data indexers processing 100K transactions per minute, to building
+              autonomous AI testing agents, to shipping iOS apps to the App Store &mdash;
+              I care about shipping things that work beautifully under pressure.
+            </p>
+          </div>
+          <div class="ornament">
+            <span class="ornament__symbol">&diams;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EXPERIENCES ===== -->
+      <section id="experiences" class="section">
+        <div class="section__inner">
+          <div class="section__header">
+            <span class="section-label">Chronicle</span>
+            <h2 class="section__title">Experience</h2>
+          </div>
+          <div class="timeline" id="timeline-container">
+            <!-- D3.js renders the timeline SVG + cards here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PROJECTS ===== -->
+      <section id="projects" class="section">
+        <div class="section__inner">
+          <div class="section__header">
+            <span class="section-label">Works</span>
+            <h2 class="section__title">Projects</h2>
+          </div>
+          <div class="projects-gallery" id="projects-gallery">
+            <!-- Responsive grid gallery — featured first card + 3-col grid -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SKILLS ===== -->
+      <section id="skills" class="section">
+        <div class="section__inner">
+          <div class="section__header">
+            <span class="section-label">Arsenal</span>
+            <h2 class="section__title">Skills &amp; Tools</h2>
+          </div>
+          <div class="skills-constellation" id="skills-constellation">
+            <div class="skill-tooltip" id="skill-tooltip"></div>
+          </div>
+          <div class="skills-grid" id="skills-grid">
+            <!-- Populated by JS from skills.json -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EDUCATION ===== -->
+      <section id="education" class="section">
+        <div class="section__inner">
+          <div class="section__header">
+            <span class="section-label">Foundation</span>
+            <h2 class="section__title">Education</h2>
+          </div>
+          <div class="education-list">
+            <div class="education-school-header">
+              <h3 class="education-school-name">Georgia Institute of Technology</h3>
+              <p class="education-school-location">Atlanta, GA</p>
+            </div>
+
+            <!-- B.S. Computer Science -->
+            <div class="education-entry">
+              <div class="education-entry__icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+              </div>
+              <div class="education-entry__content">
+                <h3 class="education-entry__degree">B.S. Computer Science</h3>
+                <span class="education-entry__year">3.95 GPA</span>
+                <p class="education-entry__description">
+                  Concentrations in <strong>Artificial Intelligence</strong>, <strong>Databases</strong>, and <strong>Network Design</strong>.
+                  Coursework: NLP, Machine Learning, Networking, Database Design, Data Structures.
+                  Dean's List 2019&ndash;2022. Faculty Honors 2020&ndash;2022.
+                </p>
+              </div>
+            </div>
+            <!-- Minor in Finance -->
+            <div class="education-entry">
+              <div class="education-entry__icon">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8"/></svg>
+              </div>
+              <div class="education-entry__content">
+                <h3 class="education-entry__degree">Minor in Finance</h3>
+                <p class="education-entry__description">
+                  Financial Modeling, FinTech &amp; Cryptocurrency, Quantitative Analysis.
+                  Senior Portfolio Analyst, Georgia Tech Investments Committee (2020&ndash;2022).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PUBLICATION — Featured prominently -->
+          <div class="publication-feature">
+            <div class="publication-feature__badge">Published Author</div>
+            <div class="publication-feature__content">
+              <span class="publication-feature__journal">IEEE Systems Journal</span>
+              <h3 class="publication-feature__title">
+                <a href="https://ieeexplore.ieee.org/document/9393788" target="_blank" rel="noopener">
+                  "A New Resilience Metric to Compare System of Systems Architecture"
+                </a>
+              </h3>
+              <p class="publication-feature__meta">April 2021 &middot; Co-authored with Georgia Tech Sustainability Lab</p>
+              <p class="publication-feature__desc">
+                Novel systems metric quantifying resilience, derived from ecological network analysis
+                to improve human-made networks. Applied to evaluate and stress-test complex system-of-systems architectures.
+              </p>
+            </div>
+          </div>
+
+          <!-- Honors -->
+          <div class="education-honors">
+            <h4 class="education-honors__title">Honors &amp; Awards</h4>
+            <div class="honors-list">
+              <div class="honor-item">
+                <h5 class="honor-item__title">InVenture Prize Semi-Finalist</h5>
+                <p class="honor-item__meta">Georgia Institute of Technology &middot; Dec 2021</p>
+                <p class="honor-item__desc">Placed as a semi-finalist in Georgia Tech's televised startup competition for Abeona Travel, a web platform aimed at easing travel booking for groups.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">University Dean's List 2019&ndash;2022</h5>
+                <p class="honor-item__meta">Georgia Institute of Technology &middot; Jan 2021</p>
+                <p class="honor-item__desc">Maintained exceptional academic standing across all semesters.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">University Faculty Honors 2020&ndash;2022</h5>
+                <p class="honor-item__meta">Georgia Institute of Technology &middot; Jan 2021</p>
+                <p class="honor-item__desc">Recognized by faculty for outstanding academic performance and research contributions.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">National Merit Scholarship Finalist (NMSQT 2018)</h5>
+                <p class="honor-item__meta">CollegeBoard &middot; Mar 2019</p>
+                <p class="honor-item__desc">National recognition for exceptional PSAT/NMSQT performance, top 1% of all test-takers nationwide.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">New Jersey State Champions</h5>
+                <p class="honor-item__meta">Science Olympiad &middot; 2017, 2019</p>
+                <p class="honor-item__desc">Led team to back-to-back state championship victories representing West Windsor-Plainsboro High School South.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">Yale Young Global Scholar</h5>
+                <p class="honor-item__meta">Yale University &middot; Jun 2017</p>
+                <p class="honor-item__desc">Selected to attend Yale's prestigious global scholars program for exceptional high school students worldwide.</p>
+              </div>
+              <div class="honor-item">
+                <h5 class="honor-item__title">Science Olympiad National Competition &mdash; 8th Place</h5>
+                <p class="honor-item__meta">Science Olympiad &middot; May 2017</p>
+                <p class="honor-item__desc">8th place nationally in Electric Vehicle Design at the Science Olympiad National Competition.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section id="contact" class="section">
+        <div class="contact__inner section__inner">
+          <div class="section__header">
+            <span class="section-label">Correspondence</span>
+            <h2 class="contact__heading candlelit">Let's Build Together</h2>
+          </div>
+          <p class="contact__subtext">
+            Whether you're shaping the future of AI, scaling infrastructure to new heights,
+            or pioneering the next wave of decentralized systems &mdash; I'd love to hear from you.
+          </p>
+          <a href="mailto:ashraychowdhry@gmail.com" class="contact__email-link">
+            <span class="contact__email-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </span>
+            <span>ashraychowdhry@gmail.com</span>
+          </a>
+          <div class="contact__socials">
+            <a href="https://github.com/ashraychowdhry" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ashraychowdhry/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </div>
+          <div class="ornament">
+            <span class="ornament__symbol">&diams;</span>
+          </div>
+          <div class="wax-seal contact__seal">
+            <span>A</span>
+          </div>
+          <p class="contact__copyright">&copy; 2026 Ashray Chowdhry</p>
+        </div>
+      </section>
+
+    </div><!-- /smooth-content -->
+  </div><!-- /smooth-wrapper -->
+
+  <!-- Project Modal -->
+  <div class="project-modal-overlay" id="project-modal-overlay">
+    <div class="project-modal" id="project-modal">
+      <button class="project-modal__close" id="project-modal-close" aria-label="Close"></button>
+      <div class="project-modal__image project-card__image--placeholder"></div>
+      <h3 class="project-modal__title" id="modal-title"></h3>
+      <p class="project-modal__description" id="modal-description"></p>
+      <div class="project-modal__tech-list" id="modal-tech"></div>
+      <div class="project-modal__links" id="modal-links"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

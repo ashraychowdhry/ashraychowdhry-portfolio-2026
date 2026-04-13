@@ -1,0 +1,433 @@
+/* === Partials (must be first) === */
+@import './_reset.css';
+@import './_typography.css';
+@import './_parchment.css';
+@import './_layout.css';
+@import './_animations.css';
+@import './_hero.css';
+@import './_experiences.css';
+@import './_projects.css';
+@import './_skills.css';
+@import './_education.css';
+@import './_contact.css';
+
+/* =============================================
+   PORTFOLIO 2026 — Main Stylesheet
+   Candlelit Parchment Aesthetic
+   ============================================= */
+
+/* === Custom Properties === */
+:root {
+  /* Core palette */
+  --color-bg-deep:         #0a0806;
+  --color-bg-surface:      #1a1410;
+  --color-bg-elevated:     #2a2118;
+  --color-bg-card:         #1f1912;
+
+  /* Parchment tones */
+  --color-parchment:       #d4c5a0;
+  --color-parchment-dim:   #9d8e74;
+  --color-parchment-bright:#f0e6cc;
+
+  /* Candlelight / Amber */
+  --color-flame-core:      #fff8e1;
+  --color-flame-mid:       #ffab00;
+  --color-flame-outer:     #e65100;
+  --color-glow:            #ff9800;
+  --color-glow-dim:        #c68a00;
+  --color-ember:           #bf360c;
+
+  /* Functional */
+  --color-text-primary:    #e8dcc8;
+  --color-text-secondary:  #b5a998;
+  --color-text-heading:    #f5e6c8;
+  --color-link:            #ffab00;
+  --color-link-hover:      #ffd54f;
+
+  /* Shadows */
+  --shadow-candle:         0 0 60px rgba(255, 152, 0, 0.15),
+                           0 0 120px rgba(255, 152, 0, 0.05);
+  --shadow-card:           0 4px 24px rgba(0, 0, 0, 0.6),
+                           0 0 1px rgba(255, 152, 0, 0.1);
+
+  /* Typography scale — bumped up for readability */
+  --fs-xs:    0.85rem;
+  --fs-sm:    0.95rem;
+  --fs-base:  1.1rem;
+  --fs-md:    1.35rem;
+  --fs-lg:    1.65rem;
+  --fs-xl:    2rem;
+  --fs-2xl:   2.5rem;
+  --fs-3xl:   3.1rem;
+  --fs-4xl:   3.9rem;
+  --fs-hero:  5rem;
+
+  /* Spacing */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+  --space-section: 10rem;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === Global === */
+html {
+  background: var(--color-bg-deep);
+  transition: background-color 1.5s ease;
+}
+
+body {
+  background: var(--color-bg-deep);
+  overflow-x: hidden;
+  transition: background-color 1.5s ease;
+}
+
+/* Scroll containers — native scroll */
+#smooth-wrapper,
+#smooth-content {
+  width: 100%;
+}
+
+/* About section specifics */
+#about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about__quote-mark {
+  font-family: 'IM Fell English', serif;
+  font-size: 8rem;
+  line-height: 0.5;
+  color: var(--color-glow-dim);
+  opacity: 0.25;
+  position: absolute;
+  top: -20px;
+  left: -30px;
+  user-select: none;
+}
+
+.about__text {
+  position: relative;
+  font-size: var(--fs-md);
+  line-height: 1.95;
+  color: var(--color-parchment);
+}
+
+/* Parallax decorative layers */
+.parallax-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 138, 0, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 138, 0, 0.35);
+}
+
+/* ==========================================
+   NIGHT MODE — Stars after candle blown out
+   ========================================== */
+
+body.night-mode {
+  --color-bg-deep:         #050510;
+  --color-bg-surface:      #0a0a1a;
+  --color-bg-elevated:     #15152e;
+  --color-bg-card:         #10102a;
+  --color-text-primary:    #e8e8f5;
+  --color-text-secondary:  #b0b0cc;
+  --color-text-heading:    #ffffff;
+  --color-parchment:       #ddddf0;
+  --color-parchment-dim:   #9999bb;
+  --color-parchment-bright:#ffffff;
+  --color-glow:            #7799dd;
+  --color-glow-dim:        #5577aa;
+  --color-link:            #99bbee;
+  --color-link-hover:      #bbddff;
+  --color-flame-mid:       #7799dd;
+  --shadow-card:           0 4px 24px rgba(0, 0, 20, 0.6),
+                           0 0 1px rgba(100, 130, 200, 0.1);
+}
+
+body.night-mode .section {
+  background-color: rgba(8, 8, 24, 0.75); /* readable text while stars peek through */
+}
+
+body.night-mode .section::before {
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+}
+
+body.night-mode .section::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(5, 5, 16, 0.2) 70%,
+    rgba(5, 5, 16, 0.4) 100%
+  );
+}
+
+body.night-mode .candlelit {
+  text-shadow: 0 0 40px rgba(100, 130, 200, 0.15),
+               0 0 80px rgba(100, 130, 200, 0.05);
+}
+
+body.night-mode .tool-pill {
+  color: var(--color-glow);
+  background: rgba(100, 130, 200, 0.08);
+  border-color: rgba(100, 130, 200, 0.15);
+}
+
+body.night-mode .ornament::before,
+body.night-mode .ornament::after {
+  background: linear-gradient(to right, transparent, var(--color-glow-dim), transparent);
+}
+
+body.night-mode .wax-seal {
+  background: radial-gradient(circle at 40% 40%, #334488, #1a2244 60%, #0e1530);
+}
+
+body.night-mode .publication-feature {
+  background: rgba(100, 130, 200, 0.03);
+  border-color: rgba(100, 130, 200, 0.2);
+}
+
+body.night-mode .publication-feature__badge {
+  color: var(--color-glow);
+  border-color: rgba(100, 130, 200, 0.25);
+  background: rgba(100, 130, 200, 0.05);
+}
+
+body.night-mode .exp-card {
+  background: var(--color-bg-card);
+  border-color: rgba(100, 130, 200, 0.15);
+}
+
+body.night-mode .exp-card:hover {
+  border-color: rgba(100, 130, 200, 0.3);
+  box-shadow: var(--shadow-card), 0 0 30px rgba(100, 130, 200, 0.05);
+}
+
+body.night-mode .exp-card__role {
+  color: var(--color-glow);
+}
+
+body.night-mode .exp-card__dates {
+  color: var(--color-glow-dim);
+}
+
+body.night-mode .timeline__line {
+  stroke: var(--color-glow-dim);
+}
+
+body.night-mode .timeline__node {
+  stroke: var(--color-glow-dim);
+}
+
+body.night-mode .timeline__node--active {
+  fill: var(--color-glow);
+  stroke: var(--color-glow);
+}
+
+body.night-mode .project-card {
+  background: var(--color-bg-card);
+  border-color: rgba(100, 130, 200, 0.1);
+}
+
+body.night-mode .skill-bar__fill {
+  background: linear-gradient(to right, #aaccff, #6688cc, #334488);
+}
+
+body.night-mode .contact__email-link {
+  color: var(--color-link);
+  border-color: rgba(100, 140, 220, 0.3);
+  background: rgba(100, 140, 220, 0.06);
+}
+
+body.night-mode .contact__email-link:hover {
+  color: var(--color-link-hover);
+  border-color: rgba(100, 140, 220, 0.5);
+  background: rgba(100, 140, 220, 0.1);
+}
+
+body.night-mode .contact__heading {
+  text-shadow: 0 0 40px rgba(100, 140, 220, 0.2);
+}
+
+body.night-mode .contact__subtext {
+  color: var(--color-text-primary);
+  opacity: 0.85;
+}
+
+body.night-mode .social-link {
+  border-color: rgba(100, 140, 220, 0.2);
+}
+
+body.night-mode .social-link:hover {
+  color: var(--color-link-hover);
+  border-color: rgba(100, 140, 220, 0.4);
+  box-shadow: 0 0 20px rgba(100, 140, 220, 0.12);
+}
+
+/* Smooth transition for all color changes */
+body,
+body .section,
+body .section::before,
+body .section::after,
+body .exp-card,
+body .project-card,
+body .tool-pill,
+body .publication-feature,
+body .wax-seal {
+  transition: background-color 1.5s ease, color 1.5s ease, border-color 1.5s ease,
+              text-shadow 1.5s ease, box-shadow 1.5s ease;
+}
+
+h1, h2, h3, h4, p, span, a, li {
+  transition: color 1.5s ease;
+}
+
+/* ==========================================
+   CANDLE TOGGLE BUTTON
+   ========================================== */
+
+.candle-toggle {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 200; /* above everything */
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 138, 0, 0.3);
+  background: rgba(10, 8, 6, 0.85);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  color: var(--color-parchment-dim);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.candle-toggle:hover {
+  border-color: rgba(198, 138, 0, 0.4);
+  transform: scale(1.05);
+}
+
+.candle-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Switch icon based on mode */
+.candle-toggle .icon-blow { display: block; }
+.candle-toggle .icon-light { display: none; }
+
+body.night-mode .candle-toggle {
+  border-color: rgba(100, 130, 200, 0.3);
+  background: rgba(10, 10, 26, 0.8);
+  color: #aaccff;
+}
+
+body.night-mode .candle-toggle .icon-blow { display: none; }
+body.night-mode .candle-toggle .icon-light { display: block; }
+
+/* Toggle labels */
+.candle-toggle__label {
+  position: absolute;
+  right: 60px;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-parchment-dim);
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.candle-toggle:hover .candle-toggle__label {
+  opacity: 1;
+}
+
+.candle-toggle__label--blow { display: block; }
+.candle-toggle__label--light { display: none; }
+
+body.night-mode .candle-toggle__label--blow { display: none; }
+body.night-mode .candle-toggle__label--light { display: block; }
+
+/* Matchstick cursor when hovering near unlit candle */
+body.night-mode.candle-hover {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cline x1='6' y1='22' x2='18' y2='6' stroke='%23a0855a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='19' cy='4' r='3' fill='%23ff8c00'/%3E%3Ccircle cx='19' cy='3.5' r='2' fill='%23ffcc00'/%3E%3C/svg%3E") 6 22, pointer;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE — Global overrides
+   ========================================== */
+
+@media (max-width: 768px) {
+  .about__quote-mark {
+    font-size: 5rem;
+    top: -12px;
+    left: -8px;
+  }
+
+  .about__text {
+    font-size: var(--fs-sm);
+    line-height: 1.8;
+  }
+
+  .candle-toggle {
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .candle-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .candle-toggle__label {
+    display: none;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .about__quote-mark {
+    font-size: 4rem;
+    top: -8px;
+    left: -4px;
+  }
+
+  .about__text {
+    font-size: var(--fs-xs);
+  }
+}

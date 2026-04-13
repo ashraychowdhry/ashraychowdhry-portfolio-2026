@@ -1,0 +1,62 @@
+/* =============================================
+   ANIMATION UTILITIES
+   Reusable classes for GSAP-driven animations
+   ============================================= */
+
+/* Initial hidden states — GSAP animates FROM these */
+.fade-in {
+  opacity: 0;
+}
+
+.slide-up {
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-80px);
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(80px);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Reduced motion — disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-in,
+  .slide-up,
+  .slide-left,
+  .slide-right,
+  .scale-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Three.js canvas — in FRONT of sections so candle is always visible */
+#three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+  will-change: contents;
+  contain: strict;
+}

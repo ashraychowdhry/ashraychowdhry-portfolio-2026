@@ -1,0 +1,498 @@
+/* =============================================
+   PARCHMENT TEXTURE SYSTEM
+   Heavy, visible, hand-drawn aesthetic
+   ============================================= */
+
+.section {
+  position: relative;
+  background-color: rgba(26, 20, 16, 0.88);
+  contain: layout style;
+}
+
+/* HEAVY paper grain — very visible fiber texture */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* Bold horizontal fibers */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(212, 197, 160, 0.035) 1px,
+      rgba(212, 197, 160, 0.035) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    /* Bold vertical fibers */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(180, 165, 130, 0.025) 2px,
+      rgba(180, 165, 130, 0.025) 3px,
+      transparent 3px,
+      transparent 6px
+    ),
+    /* Dense diagonal cross-hatch — hand-drawn feel */
+    repeating-linear-gradient(
+      32deg,
+      transparent,
+      transparent 5px,
+      rgba(200, 185, 150, 0.025) 5px,
+      rgba(200, 185, 150, 0.025) 6px
+    ),
+    repeating-linear-gradient(
+      -38deg,
+      transparent,
+      transparent 7px,
+      rgba(190, 175, 140, 0.02) 7px,
+      rgba(190, 175, 140, 0.02) 8px
+    ),
+    /* Secondary hatch at different angle */
+    repeating-linear-gradient(
+      68deg,
+      transparent,
+      transparent 10px,
+      rgba(195, 178, 140, 0.015) 10px,
+      rgba(195, 178, 140, 0.015) 11px
+    ),
+    /* Large paper grain blobs */
+    radial-gradient(ellipse at 15% 25%, rgba(212, 197, 160, 0.07) 0%, transparent 40%),
+    radial-gradient(ellipse at 75% 15%, rgba(200, 180, 140, 0.06) 0%, transparent 35%),
+    radial-gradient(ellipse at 45% 70%, rgba(220, 200, 165, 0.05) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 60%, rgba(195, 175, 135, 0.065) 0%, transparent 30%),
+    radial-gradient(ellipse at 25% 85%, rgba(205, 185, 145, 0.04) 0%, transparent 40%),
+    radial-gradient(ellipse at 60% 40%, rgba(210, 190, 150, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 55%, rgba(215, 195, 155, 0.045) 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 85%, rgba(200, 180, 140, 0.055) 0%, transparent 45%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+  filter: url(#parchment-texture);
+}
+
+/* Vignette + stain marks */
+.section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 20%,
+      rgba(10, 8, 6, 0.2) 50%,
+      rgba(10, 8, 6, 0.5) 75%,
+      rgba(10, 8, 6, 0.75) 100%
+    ),
+    /* Visible warm stain patches */
+    radial-gradient(ellipse at 12% 80%, rgba(120, 90, 40, 0.07) 0%, transparent 25%),
+    radial-gradient(ellipse at 88% 12%, rgba(100, 75, 30, 0.06) 0%, transparent 20%),
+    radial-gradient(ellipse at 55% 95%, rgba(110, 80, 35, 0.05) 0%, transparent 18%),
+    radial-gradient(ellipse at 5% 40%, rgba(130, 95, 45, 0.04) 0%, transparent 30%),
+    radial-gradient(ellipse at 92% 55%, rgba(115, 85, 38, 0.05) 0%, transparent 22%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.parchment-wrinkle {
+  filter: url(#parchment-texture);
+}
+
+/* Hand-drawn style borders on section edges */
+.section-edge {
+  position: relative;
+  height: 80px;
+  margin: -40px 0;
+  z-index: 3;
+  background: transparent;
+  overflow: hidden;
+}
+
+.section-edge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 8, 6, 0.9) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(10, 8, 6, 0.9) 100%
+  );
+}
+
+/* Ornamental divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) 0;
+  color: var(--color-glow-dim);
+  opacity: 0.5;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to var(--dir, right),
+    transparent,
+    var(--color-glow-dim),
+    transparent
+  );
+}
+
+.ornament::after {
+  --dir: left;
+}
+
+.ornament__symbol {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-lg);
+  line-height: 1;
+}
+
+.candlelit {
+  text-shadow: 0 0 40px rgba(255, 152, 0, 0.15),
+               0 0 80px rgba(255, 152, 0, 0.05);
+}
+
+.wax-seal {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    #c62828,
+    #8b1a1a 60%,
+    #5d1111
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IM Fell English', serif;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: var(--fs-lg);
+}
+
+/* ==========================================
+   HAND-DRAWN DECORATIVE ELEMENTS
+   Generated via CSS for artistic flair
+   ========================================== */
+
+/* Ink splatter dots scattered on sections */
+.section .section__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(198, 138, 0, 0.04) 0%, rgba(198, 138, 0, 0.04) 2px, transparent 2px),
+    radial-gradient(circle at 92% 8%, rgba(198, 138, 0, 0.03) 0%, rgba(198, 138, 0, 0.03) 3px, transparent 3px),
+    radial-gradient(circle at 35% 95%, rgba(198, 138, 0, 0.035) 0%, rgba(198, 138, 0, 0.035) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 78% 88%, rgba(198, 138, 0, 0.025) 0%, rgba(198, 138, 0, 0.025) 2px, transparent 2px),
+    radial-gradient(circle at 55% 5%, rgba(198, 138, 0, 0.03) 0%, rgba(198, 138, 0, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 15% 65%, rgba(198, 138, 0, 0.04) 0%, rgba(198, 138, 0, 0.04) 2.5px, transparent 2.5px),
+    radial-gradient(circle at 95% 45%, rgba(198, 138, 0, 0.02) 0%, rgba(198, 138, 0, 0.02) 1.5px, transparent 1.5px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Education honors section */
+.education-honors {
+  max-width: 700px;
+  margin: var(--space-lg) auto 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(198, 138, 0, 0.1);
+}
+
+.education-honors__title {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-glow-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.education-honors__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.education-honors__list li {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  padding-left: var(--space-sm);
+  border-left: 2px solid rgba(198, 138, 0, 0.15);
+}
+
+/* ==========================================
+   PUBLICATION FEATURE — Prominent display
+   ========================================== */
+
+.publication-feature {
+  max-width: 700px;
+  margin: var(--space-xl) auto var(--space-lg);
+  padding: var(--space-lg);
+  background: rgba(255, 152, 0, 0.03);
+  border: 1px solid rgba(198, 138, 0, 0.2);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.publication-feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--color-glow-dim), transparent);
+}
+
+.publication-feature__badge {
+  display: inline-block;
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-xs);
+  color: var(--color-flame-mid);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 171, 0, 0.25);
+  border-radius: 3px;
+  margin-bottom: var(--space-sm);
+  background: rgba(255, 152, 0, 0.05);
+}
+
+.publication-feature__content {
+  margin-top: var(--space-xs);
+}
+
+.publication-feature__journal {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-glow-dim);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.publication-feature__title {
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+  margin-bottom: var(--space-xs);
+}
+
+.publication-feature__title a {
+  color: var(--color-text-heading);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198, 138, 0, 0.2);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.publication-feature__title a:hover {
+  color: var(--color-glow);
+  border-color: var(--color-glow);
+}
+
+.publication-feature__meta {
+  font-size: var(--fs-sm);
+  color: var(--color-parchment-dim);
+  margin-bottom: var(--space-md);
+}
+
+.publication-feature__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.85;
+}
+
+.education-entry__content strong {
+  color: var(--color-parchment);
+  font-weight: 600;
+}
+
+/* ==========================================
+   HEADSHOT — Circular photo below name
+   ========================================== */
+
+.hero__headshot {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(198, 138, 0, 0.25);
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.1);
+  margin-top: var(--space-sm);
+}
+
+.hero__headshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__headshot-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-elevated);
+  color: var(--color-glow-dim);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   GEORGIA TECH SCHOOL HEADER
+   ========================================== */
+
+.education-school-header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.education-school-name {
+  font-size: var(--fs-2xl);
+  color: var(--color-text-heading);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.education-school-location {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-parchment-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   HONORS ITEMS — Detailed list
+   ========================================== */
+
+.honors-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.honor-item {
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-left: 2px solid rgba(198, 138, 0, 0.15);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.honor-item:hover {
+  border-left-color: rgba(198, 138, 0, 0.4);
+  background: rgba(255, 152, 0, 0.02);
+}
+
+.honor-item__title {
+  font-size: var(--fs-base);
+  color: var(--color-text-heading);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.honor-item__meta {
+  font-family: 'IM Fell English', serif;
+  font-size: var(--fs-sm);
+  color: var(--color-parchment-dim);
+  margin-bottom: 6px;
+}
+
+.honor-item__desc {
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+/* ==========================================
+   PARCHMENT MOBILE RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+  .publication-feature {
+    max-width: 100%;
+    margin: var(--space-lg) auto var(--space-md);
+    padding: var(--space-md);
+  }
+
+  .publication-feature__title {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+  }
+
+  .publication-feature__desc {
+    font-size: var(--fs-xs);
+  }
+
+  .publication-feature__meta {
+    font-size: var(--fs-xs);
+  }
+
+  .education-honors {
+    max-width: 100%;
+    margin-top: var(--space-md);
+  }
+
+  .honors-list {
+    gap: var(--space-sm);
+  }
+
+  .honor-item {
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-sm);
+  }
+
+  .honor-item__title {
+    font-size: var(--fs-sm);
+  }
+
+  .honor-item__meta {
+    font-size: var(--fs-xs);
+  }
+
+  .honor-item__desc {
+    font-size: var(--fs-xs);
+    line-height: 1.65;
+  }
+
+  .education-school-header {
+    max-width: 100%;
+    margin-bottom: var(--space-md);
+  }
+
+  .education-school-name {
+    font-size: var(--fs-xl);
+  }
+
+  .hero__headshot {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ornament {
+    padding: var(--space-sm) 0;
+  }
+}
